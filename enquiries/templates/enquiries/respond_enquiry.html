@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Respond to Enquiry{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto; background: white; padding: 40px; border-radius: 10px;">
+    <h1 style="margin-bottom: 20px;">Respond to Enquiry</h1>
+    
+    <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+        <strong>Subject:</strong> {{ enquiry.subject }}<br>
+        <strong>From:</strong> {{ enquiry.user.username }}<br>
+        <strong>Message:</strong><br>
+        {{ enquiry.message }}
+    </div>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 500;">Your Response</label>
+            {{ form.response }}
+        </div>
+        <button type="submit" style="padding: 12px 30px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer;">Send Response</button>
+    </form>
+</div>
+{% endblock %}

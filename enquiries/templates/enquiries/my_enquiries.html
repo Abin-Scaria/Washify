@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}My Enquiries - Car Wash Management{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .enquiries-container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .enquiry-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .enquiry-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .enquiry-subject {
+        font-size: 18px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .status-badge {
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-resolved {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .enquiry-message {
+        color: #666;
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+
+    .enquiry-response {
+        background: #f8f9fa;
+        padding: 15px;
+        border-left: 4px solid #667eea;
+        border-radius: 5px;
+        margin-top: 15px;
+    }
+
+    .response-label {
+        font-weight: 600;
+        color: #667eea;
+        margin-bottom: 8px;
+    }
+
+    .enquiry-date {
+        font-size: 12px;
+        color: #999;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>My Enquiries</h1>
+</div>
+
+<div class="enquiries-container">
+    {% if enquiries %}
+        {% for enquiry in enquiries %}
+        <div class="enquiry-card">
+            <div class="enquiry-header">
+                <div class="enquiry-subject">{{ enquiry.subject }}</div>
+                <span class="status-badge status-{{ enquiry.status }}">{{ enquiry.get_status_display }}</span>
+            </div>
+            
+            <div class="enquiry-message">
+                <strong>Your Message:</strong><br>
+                {{ enquiry.message }}
+            </div>
+            
+            {% if enquiry.response %}
+            <div class="enquiry-response">
+                <div class="response-label">Admin Response:</div>
+                {{ enquiry.response }}
+            </div>
+            {% endif %}
+            
+            <div class="enquiry-date">
+                Submitted on {{ enquiry.created_at|date:"d M Y, h:i A" }}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div style="text-align: center; padding: 40px; color: #666;">
+            <h3>No enquiries yet</h3>
+            <p>You haven't submitted any enquiries.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
