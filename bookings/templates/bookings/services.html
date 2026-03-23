@@ -4,131 +4,23 @@
 
 {% block extra_css %}
 <style>
-    .page-header {
-        text-align: center;
-        margin-bottom: 40px;
-    }
-
-    .page-header h1 {
-        color: #333;
-        font-size: 36px;
-        margin-bottom: 10px;
-    }
-
-    .page-header p {
-        color: #666;
-        font-size: 16px;
-    }
-
-    .services-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 30px;
-        margin-bottom: 40px;
-    }
-
-    .service-card {
-        background: white;
-        border-radius: 10px;
-        overflow: hidden;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        transition: transform 0.3s;
-    }
-
-    .service-card:hover {
-        transform: translateY(-5px);
-    }
-
-    .service-card.priority {
-        border: 2px solid #ffc107;
-    }
-
-    .service-header {
-        padding: 20px;
-        color: white;
-        text-align: center;
-    }
-
-    .service-card.basic .service-header {
-        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-    }
-
-    .service-card.premium .service-header {
-        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-    }
-
-    .service-card.deluxe .service-header {
-        background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-    }
-
-    .service-header h3 {
-        font-size: 24px;
-        margin-bottom: 5px;
-    }
-
-    .service-price {
-        font-size: 32px;
-        font-weight: bold;
-    }
-
-    .service-body {
-        padding: 25px;
-    }
-
-    .service-description {
-        color: #666;
-        margin-bottom: 20px;
-        line-height: 1.6;
-    }
-
-    .service-features {
-        list-style: none;
-        margin-bottom: 20px;
-    }
-
-    .service-features li {
-        padding: 8px 0;
-        color: #444;
-        border-bottom: 1px solid #eee;
-    }
-
-    .service-features li:before {
-        content: "✓ ";
-        color: #4CAF50;
-        font-weight: bold;
-        margin-right: 8px;
-    }
-
-    .priority-badge {
-        background: #ffc107;
-        color: #333;
-        padding: 5px 15px;
-        border-radius: 20px;
-        font-size: 12px;
-        font-weight: bold;
-        display: inline-block;
-        margin-top: 10px;
-    }
-
-    .btn-book {
-        width: 100%;
-        padding: 12px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        border: none;
-        border-radius: 5px;
-        font-size: 16px;
-        font-weight: 600;
-        cursor: pointer;
-        text-decoration: none;
-        display: block;
-        text-align: center;
-        transition: transform 0.2s;
-    }
-
-    .btn-book:hover {
-        transform: translateY(-2px);
-    }
+    .page-header { text-align: center; margin-bottom: 40px; }
+    .page-header h1 { color: #333; font-size: 36px; margin-bottom: 10px; }
+    .page-header p { color: #666; font-size: 16px; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 40px; }
+    .service-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .service-header { padding: 20px; color: white; text-align: center; }
+    .service-card.basic .service-header { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+    .service-card.premium .service-header { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    .service-card.deluxe .service-header { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+    .service-header h3 { font-size: 24px; margin-bottom: 5px; }
+    .service-price { font-size: 32px; font-weight: bold; }
+    .service-tax { margin-top: 6px; font-size: 12px; }
+    .service-body { padding: 25px; }
+    .service-description { color: #666; margin-bottom: 20px; line-height: 1.6; }
+    .service-features { list-style: none; margin-bottom: 20px; }
+    .service-features li { padding: 8px 0; color: #444; border-bottom: 1px solid #eee; }
+    .btn-book { width: 100%; padding: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 5px; font-size: 16px; font-weight: 600; text-decoration: none; display: block; text-align: center; }
 </style>
 {% endblock %}
 
@@ -140,17 +32,14 @@
 
 <div class="services-grid">
     {% for service in services %}
-    <div class="service-card {% if service.name == 'basic' %}basic{% elif service.name == 'premium' %}premium{% else %}deluxe{% endif %} {% if service.is_priority %}priority{% endif %}">
+    <div class="service-card {% if service.name == 'basic' %}basic{% elif service.name == 'premium' %}premium{% else %}deluxe{% endif %}">
         <div class="service-header">
             <h3>{{ service.get_name_display }}</h3>
-            <div class="service-price">₹{{ service.price }}</div>
-            {% if service.is_priority %}
-            <span class="priority-badge">⚡ PRIORITY SERVICE</span>
-            {% endif %}
+            <div class="service-price">Rs. {{ service.price }}</div>
+            <div class="service-tax">Including 18% GST</div>
         </div>
         <div class="service-body">
             <p class="service-description">{{ service.description }}</p>
-            
             <ul class="service-features">
                 {% if service.name == 'basic' %}
                 <li>Exterior wash</li>
@@ -165,14 +54,42 @@
                 <li>Duration: {{ service.duration }} min</li>
                 {% else %}
                 <li>Complete premium service</li>
-                <li>Priority booking slot</li>
-                <li>Available even when full</li>
-                <li>Fast-track service</li>
+                <li>Alignment checking</li>
+                <li>Hand wash and wax finish</li>
+                <li>Interior detailing care</li>
                 <li>Duration: {{ service.duration }} min</li>
                 {% endif %}
             </ul>
-            
             <a href="{% url 'booking_form' %}" class="btn-book">Book Now</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="page-header" style="margin-top: 50px;">
+    <h1>Washing Locations</h1>
+    <p>See branch details and customer ratings before booking</p>
+</div>
+
+<div class="services-grid">
+    {% for washing_point in washing_points %}
+    <div class="service-card">
+        <div class="service-body">
+            <h3 style="margin-bottom: 8px;">{{ washing_point.name }}</h3>
+            <p class="service-description">{{ washing_point.address }}</p>
+            <ul class="service-features">
+                <li>Phone: {{ washing_point.phone }}</li>
+                <li>Capacity: {{ washing_point.capacity }} bookings</li>
+                <li>
+                    Rating:
+                    {% if washing_point.avg_rating %}
+                        {{ washing_point.avg_rating|floatformat:1 }} / 5
+                    {% else %}
+                        No ratings yet
+                    {% endif %}
+                </li>
+            </ul>
+            <a href="{% url 'washing_point_reviews' washing_point.id %}" class="btn-book">View Ratings & Reviews</a>
         </div>
     </div>
     {% endfor %}

@@ -4,459 +4,817 @@
 
 {% block extra_css %}
 <style>
-    .landing-page .container { margin-top: 30px; }
-    .landing-page .container > *:first-child { margin-top: 0; }
-
-    .hero-section {
-        padding: 32px 0 48px;
-        max-width: 640px;
+    .container:has(.landing-page) {
+        max-width: 1320px;
+        margin-top: 20px;
     }
 
-    .hero-section h1 {
-        font-size: clamp(2.5rem, 5vw, 3.5rem);
+    .landing-page {
+        --ink: #16213e;
+        --muted: #5f6b85;
+        --cream: #fffaf2;
+        --sky: #dff3ff;
+        --foam: #eef8ff;
+        --aqua: #58c4dd;
+        --navy: #204b9b;
+        --gold: #ffb84d;
+        color: var(--ink);
+        padding-bottom: 40px;
+    }
+
+    .landing-page section {
+        position: relative;
+    }
+
+    .hero-shell {
+        overflow: hidden;
+        border-radius: 34px;
+        background:
+            radial-gradient(circle at top left, rgba(255, 255, 255, 0.85), transparent 28%),
+            radial-gradient(circle at 80% 20%, rgba(88, 196, 221, 0.22), transparent 22%),
+            linear-gradient(140deg, rgba(255, 250, 242, 0.96), rgba(223, 243, 255, 0.94));
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 24px 70px rgba(41, 72, 121, 0.16);
+        padding: 38px;
+        margin-bottom: 34px;
+    }
+
+    .hero-shell::before,
+    .hero-shell::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(2px);
+        opacity: 0.75;
+    }
+
+    .hero-shell::before {
+        width: 320px;
+        height: 320px;
+        background: radial-gradient(circle, rgba(255, 184, 77, 0.26), transparent 68%);
+        top: -120px;
+        right: -40px;
+    }
+
+    .hero-shell::after {
+        width: 260px;
+        height: 260px;
+        background: radial-gradient(circle, rgba(88, 196, 221, 0.24), transparent 66%);
+        bottom: -90px;
+        left: -50px;
+    }
+
+    .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+        gap: 28px;
+        align-items: stretch;
+    }
+
+    .hero-copy {
+        padding: 12px 4px 12px 6px;
+        animation: riseIn 0.6s ease;
+    }
+
+    .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.78);
+        color: var(--navy);
+        font-size: 0.86rem;
         font-weight: 700;
-        line-height: 1.2;
-        color: #333;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        box-shadow: 0 10px 25px rgba(40, 68, 114, 0.08);
         margin-bottom: 20px;
     }
 
-    .hero-section h1 .highlight {
-        color: #667eea;
-        display: block;
+    .hero-title {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(3rem, 7vw, 5.3rem);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        margin-bottom: 18px;
+        max-width: 9ch;
     }
 
-    .hero-section .hero-desc {
-        font-size: 1.1rem;
-        color: #6b7280;
-        line-height: 1.65;
+    .hero-title .accent {
+        display: block;
+        color: var(--navy);
+    }
+
+    .hero-desc {
+        max-width: 58ch;
+        color: var(--muted);
+        font-size: 1.08rem;
+        line-height: 1.8;
         margin-bottom: 28px;
     }
 
-    .hero-buttons {
+    .hero-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 14px;
-    }
-
-    .btn-explore {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        padding: 14px 28px;
-        border-radius: 8px;
-        font-weight: 600;
-        text-decoration: none;
-        display: inline-block;
-        transition: opacity 0.2s, transform 0.2s;
-    }
-
-    .btn-explore:hover {
-        color: white;
-        opacity: 0.95;
-        transform: translateY(-1px);
-    }
-
-    .btn-signup {
-        background: white;
-        color: #374151;
-        padding: 14px 28px;
-        border: 1px solid #d1d5db;
-        border-radius: 8px;
-        font-weight: 600;
-        text-decoration: none;
-        display: inline-block;
-        transition: background 0.2s, border-color 0.2s;
-    }
-
-    .btn-signup:hover {
-        background: #f9fafb;
-        border-color: #9ca3af;
-        color: #374151;
-    }
-
-    .features-section {
-        padding: 24px 0 48px;
-    }
-
-    .features-section .section-title {
-        text-align: center;
-        font-size: 1.75rem;
-        color: #333;
         margin-bottom: 28px;
-        font-weight: 700;
     }
 
-    .features-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 28px;
-    }
-
-    .feature-card {
-        background: white;
-        padding: 28px 24px;
-        border-radius: 12px;
-        text-align: center;
-        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-        transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .feature-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-    }
-
-    .feature-icon-wrap {
-        width: 56px;
-        height: 56px;
-        margin: 0 auto 16px;
-        background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 100%);
-        border-radius: 12px;
-        display: flex;
+    .btn-primary-hero,
+    .btn-secondary-hero {
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.6rem;
-    }
-
-    .feature-card h3 {
-        color: #333;
-        margin-bottom: 8px;
-        font-size: 1.15rem;
-        font-weight: 700;
-    }
-
-    .feature-card p {
-        color: #666;
-        line-height: 1.5;
-        font-size: 0.9rem;
-    }
-
-    .services-section {
-        padding: 24px 0 48px;
-    }
-
-    .services-section .section-title {
-        text-align: center;
-        font-size: 1.75rem;
-        color: #333;
-        margin-bottom: 12px;
-        font-weight: 700;
-    }
-
-    .services-section .section-subtitle {
-        text-align: center;
-        color: #666;
-        font-size: 1rem;
-        margin-bottom: 28px;
-        max-width: 520px;
-        margin-left: auto;
-        margin-right: auto;
-        line-height: 1.5;
-    }
-
-    .services-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 24px;
-    }
-
-    .service-card {
-        background: white;
-        padding: 28px 24px;
+        min-width: 170px;
+        padding: 14px 22px;
         border-radius: 14px;
-        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-        transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .service-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-    }
-
-    .service-icon-wrap {
-        width: 52px;
-        height: 52px;
-        background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 100%);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.5rem;
-        margin-bottom: 16px;
-    }
-
-    .service-card h3 {
-        color: #333;
-        font-size: 1.2rem;
-        margin-bottom: 8px;
+        text-decoration: none;
         font-weight: 700;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    .service-card .service-desc {
-        color: #666;
-        font-size: 0.9rem;
-        line-height: 1.5;
+    .btn-primary-hero {
+        color: white;
+        background: linear-gradient(135deg, #1d63c5, #2997cc);
+        box-shadow: 0 18px 35px rgba(33, 94, 178, 0.22);
+    }
+
+    .btn-secondary-hero {
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.86);
+        border: 1px solid rgba(22, 33, 62, 0.1);
+    }
+
+    .btn-primary-hero:hover,
+    .btn-secondary-hero:hover,
+    .service-link:hover,
+    .section-link:hover {
+        transform: translateY(-2px);
+    }
+
+    .hero-visual {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        animation: floatIn 0.7s ease;
+    }
+
+    .wash-card {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(160deg, #173c77, #2967b6 55%, #58c4dd);
+        color: white;
+        border-radius: 28px;
+        min-height: 100%;
+        padding: 28px;
+        box-shadow: 0 24px 45px rgba(29, 71, 139, 0.23);
+    }
+
+    .wash-card::before {
+        content: "";
+        position: absolute;
+        inset: auto -60px -90px auto;
+        width: 220px;
+        height: 220px;
+        background: radial-gradient(circle, rgba(255,255,255,0.22), transparent 68%);
+        border-radius: 50%;
+    }
+
+    .wash-card-tag {
+        display: inline-block;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 700;
         margin-bottom: 16px;
     }
 
-    .service-card ul {
-        list-style: none;
+    .wash-card h3 {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+        max-width: 11ch;
+    }
+
+    .wash-card p {
+        color: rgba(255,255,255,0.86);
+        line-height: 1.7;
+        max-width: 34ch;
         margin-bottom: 20px;
     }
 
-    .service-card ul li {
+    .journey-list {
+        display: grid;
+        gap: 12px;
         position: relative;
-        padding-left: 18px;
-        color: #4b5563;
-        font-size: 0.9rem;
-        margin-bottom: 6px;
+        z-index: 1;
     }
 
-    .service-card ul li::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0.45em;
-        width: 6px;
-        height: 6px;
-        background: #667eea;
-        border-radius: 50%;
-    }
-
-    .service-price {
+    .journey-step {
         display: flex;
-        align-items: baseline;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: rgba(255,255,255,0.12);
+        backdrop-filter: blur(6px);
+    }
+
+    .journey-step strong {
+        display: block;
+        margin-bottom: 3px;
+    }
+
+    .journey-index {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 auto;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(255,255,255,0.22);
+        font-weight: 800;
+    }
+
+    .floating-pill {
+        align-self: flex-end;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 18px;
+        background: rgba(255,255,255,0.9);
+        border-radius: 20px;
+        color: var(--ink);
+        box-shadow: 0 16px 40px rgba(34, 53, 88, 0.14);
+        max-width: 280px;
+    }
+
+    .floating-pill strong {
+        display: block;
+        color: var(--navy);
+    }
+
+    .floating-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, rgba(88, 196, 221, 0.16), rgba(32, 75, 155, 0.2));
+        font-size: 1.1rem;
+    }
+
+    .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 20px;
+        margin-bottom: 22px;
+    }
+
+    .section-title {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2rem, 4vw, 2.9rem);
+        margin-bottom: 8px;
+    }
+
+    .section-note {
+        color: var(--muted);
+        max-width: 55ch;
+        line-height: 1.7;
+    }
+
+    .section-link {
+        white-space: nowrap;
+        text-decoration: none;
+        color: var(--navy);
+        font-weight: 700;
+        padding-bottom: 4px;
+        border-bottom: 2px solid rgba(32, 75, 155, 0.16);
+    }
+
+    .feature-strip,
+    .service-grid {
+        display: grid;
+        gap: 18px;
+    }
+
+    .feature-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-bottom: 36px;
+    }
+
+    .feature-card {
+        background: rgba(255, 255, 255, 0.84);
+        border: 1px solid rgba(255,255,255,0.72);
+        border-radius: 24px;
+        padding: 22px;
+        box-shadow: 0 16px 30px rgba(49, 77, 119, 0.08);
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .feature-card:hover,
+    .service-panel:hover,
+    .location-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 34px rgba(44, 70, 111, 0.12);
+    }
+
+    .feature-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 18px;
+        display: grid;
+        place-items: center;
+        font-size: 1.3rem;
+        margin-bottom: 18px;
+        background: linear-gradient(135deg, rgba(88, 196, 221, 0.16), rgba(32, 75, 155, 0.18));
+    }
+
+    .feature-card h3 {
+        font-size: 1.25rem;
+        margin-bottom: 10px;
+    }
+
+    .feature-card p {
+        color: var(--muted);
+        line-height: 1.7;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-bottom: 36px;
+    }
+
+    .service-panel {
+        position: relative;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.87);
+        border: 1px solid rgba(255,255,255,0.74);
+        border-radius: 28px;
+        padding: 24px;
+        box-shadow: 0 16px 32px rgba(47, 74, 116, 0.08);
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .service-panel.featured {
+        background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,248,231,0.92));
+    }
+
+    .service-chip {
+        display: inline-flex;
+        align-items: center;
         gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(32, 75, 155, 0.08);
+        color: var(--navy);
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
         margin-bottom: 16px;
     }
 
-    .service-price .price {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: #333;
-    }
-
-    .service-price .duration {
-        font-size: 0.9rem;
-        color: #9ca3af;
-    }
-
-    .btn-book {
-        display: block;
-        width: 100%;
-        text-align: center;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        padding: 12px 20px;
-        border-radius: 8px;
-        font-weight: 600;
-        text-decoration: none;
-        transition: opacity 0.2s;
-    }
-
-    .btn-book:hover {
-        color: white;
-        opacity: 0.95;
-    }
-
-    .cta-section {
-        padding: 24px 0 48px;
-    }
-
-    .cta-box {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        border-radius: 16px;
-        padding: 48px 40px;
-        text-align: center;
-        color: white;
-    }
-
-    .cta-box h2 {
+    .service-panel h3 {
         font-size: 1.75rem;
-        font-weight: 700;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
     }
 
-    .cta-box p {
-        font-size: 1.05rem;
-        opacity: 0.95;
-        margin-bottom: 24px;
-        line-height: 1.5;
+    .service-panel p {
+        color: var(--muted);
+        line-height: 1.75;
+        margin-bottom: 16px;
     }
 
-    .cta-box .btn-cta {
-        background: white;
-        color: #333;
-        padding: 14px 32px;
-        border-radius: 8px;
-        font-weight: 600;
-        text-decoration: none;
-        display: inline-block;
-        transition: transform 0.2s, box-shadow 0.2s;
+    .service-list {
+        list-style: none;
+        display: grid;
+        gap: 10px;
+        margin-bottom: 22px;
     }
 
-    .cta-box .btn-cta:hover {
-        color: #333;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    .service-list li {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        color: var(--ink);
     }
 
-    .landing-footer {
-        background: #f5f5f5;
-        padding: 24px 0;
-        margin-top: 0;
+    .service-list li::before {
+        content: "•";
+        color: var(--aqua);
+        font-size: 1.2rem;
+        line-height: 1;
     }
 
-    .landing-footer .footer-inner {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
+    .service-meta {
         display: flex;
         justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 16px;
+        align-items: end;
+        gap: 18px;
+        margin-bottom: 20px;
     }
 
-    .landing-footer .footer-brand {
+    .service-meta strong {
+        display: block;
+        font-size: 2rem;
+        line-height: 1;
+    }
+
+    .service-meta span,
+    .service-tax {
+        color: var(--muted);
+    }
+
+    .service-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 14px 18px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #1d63c5, #6b4fd3);
+        color: white;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 14px 30px rgba(52, 78, 176, 0.2);
+    }
+
+    .location-board {
+        background: rgba(255, 255, 255, 0.74);
+        border: 1px solid rgba(255,255,255,0.78);
+        border-radius: 28px;
+        padding: 24px;
+        box-shadow: 0 18px 34px rgba(45, 70, 110, 0.08);
+        margin-bottom: 36px;
+    }
+
+    .location-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .location-card {
+        background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(238,248,255,0.92));
+        border-radius: 22px;
+        padding: 20px;
+        border: 1px solid rgba(204, 229, 255, 0.7);
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .location-card h3 {
+        margin-bottom: 8px;
+        font-size: 1.25rem;
+    }
+
+    .location-card p {
+        color: var(--muted);
+        line-height: 1.65;
+        margin-bottom: 14px;
+    }
+
+    .location-meta {
         display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .location-meta span {
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: rgba(32, 75, 155, 0.08);
+        color: var(--navy);
+        font-size: 0.84rem;
+        font-weight: 700;
+    }
+
+    .location-link {
+        text-decoration: none;
+        color: var(--navy);
+        font-weight: 800;
+    }
+
+    .cta-banner {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) auto;
+        gap: 22px;
         align-items: center;
-        gap: 8px;
-        font-size: 1rem;
-        font-weight: 600;
-        color: #6b7280;
+        padding: 32px;
+        border-radius: 30px;
+        background:
+            radial-gradient(circle at right top, rgba(255,255,255,0.18), transparent 30%),
+            linear-gradient(135deg, #10386f, #1d63c5 48%, #58c4dd);
+        color: white;
+        box-shadow: 0 24px 40px rgba(31, 66, 126, 0.2);
+    }
+
+    .cta-banner h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 8px;
+    }
+
+    .cta-banner p {
+        color: rgba(255,255,255,0.86);
+        line-height: 1.75;
+        max-width: 48ch;
+    }
+
+    .cta-banner .btn-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 210px;
+        padding: 16px 24px;
+        border-radius: 16px;
+        background: var(--cream);
+        color: var(--ink);
         text-decoration: none;
+        font-weight: 800;
+        box-shadow: 0 16px 30px rgba(17, 48, 97, 0.16);
     }
 
-    .landing-footer .footer-brand:hover {
-        color: #4b5563;
-        text-decoration: none;
+    @keyframes riseIn {
+        from {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
-    .landing-footer .footer-brand .logo-droplet {
-        width: 20px;
-        height: 20px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        border-radius: 50% 50% 50% 10%;
-        transform: rotate(-45deg);
+    @keyframes floatIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px) scale(0.98);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
     }
 
-    .landing-footer .footer-copy {
-        font-size: 0.875rem;
-        color: #9ca3af;
+    @media (max-width: 1100px) {
+        .hero-grid,
+        .service-grid,
+        .location-grid,
+        .feature-strip,
+        .cta-banner {
+            grid-template-columns: 1fr;
+        }
+
+        .cta-banner {
+            text-align: left;
+        }
+    }
+
+    @media (max-width: 700px) {
+        .hero-shell {
+            padding: 22px;
+            border-radius: 24px;
+        }
+
+        .section-head {
+            flex-direction: column;
+            align-items: start;
+        }
+
+        .hero-actions {
+            width: 100%;
+        }
+
+        .btn-primary-hero,
+        .btn-secondary-hero,
+        .cta-banner .btn-cta {
+            width: 100%;
+        }
     }
 </style>
 {% endblock %}
 
 {% block content %}
 <div class="landing-page">
-    <section class="hero-section">
-        <h1>Your Car<br><span class="highlight">Deserves Better.</span></h1>
-        <p class="hero-desc">Book professional car washing services online. Choose your package, pick a time, and let our experts handle the rest.</p>
-        <div class="hero-buttons">
-            <a href="#services" class="btn-explore">Explore Services</a>
-            <a href="{% url 'register' %}" class="btn-signup">Sign Up Free</a>
+    <section class="hero-shell">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <div class="eyebrow">Doorstep Pickup Available</div>
+                <h1 class="hero-title">A Sharper <span class="accent">Wash Experience</span></h1>
+                <p class="hero-desc">
+                    Book a premium car wash in Bengaluru, schedule your pickup, pay online with GST details, and let Washify move your car through pickup, cleaning, and safe return without wasting your time.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#services" class="btn-primary-hero">See Packages</a>
+                    <a href="{% url 'register' %}" class="btn-secondary-hero">Create Account</a>
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+                <div class="wash-card">
+                    <span class="wash-card-tag">Pickup To Return</span>
+                    <h3>We collect, wash, and return.</h3>
+                    <p>No queue at the branch. The workflow is built around the customer address you save during registration and booking.</p>
+
+                    <div class="journey-list">
+                        <div class="journey-step">
+                            <span class="journey-index">1</span>
+                            <div>
+                                <strong>Book a wash</strong>
+                                Choose a package, branch, date, and time.
+                            </div>
+                        </div>
+                        <div class="journey-step">
+                            <span class="journey-index">2</span>
+                            <div>
+                                <strong>Pay with QR</strong>
+                                View GST, total amount, and booking-specific payment reference.
+                            </div>
+                        </div>
+                        <div class="journey-step">
+                            <span class="journey-index">3</span>
+                            <div>
+                                <strong>Rate the branch</strong>
+                                Review the location after your completed service.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="floating-pill">
+                    <span class="floating-icon">★</span>
+                    <div>
+                        <strong>Location-first trust</strong>
+                        Ratings and reviews are tied to the exact branch customers used.
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section class="features-section">
-        <h2 class="section-title">Why choose us</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon-wrap">🛡️</div>
-                <h3>Trusted Pros</h3>
-                <p>Verified & rated service providers</p>
+    <section>
+        <div class="section-head">
+            <div>
+                <h2 class="section-title">Why Customers Stay</h2>
+                <p class="section-note">Instead of generic feature cards, the experience centers on convenience, transparent billing, and branch-level accountability.</p>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon-wrap">🕐</div>
-                <h3>Quick Booking</h3>
-                <p>Book in under 60 seconds</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon-wrap">⭐</div>
-                <h3>Premium Quality</h3>
-                <p>Top-tier products & equipment</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon-wrap">💧</div>
-                <h3>Eco Friendly</h3>
-                <p>Water-saving wash techniques</p>
-            </div>
+            <a href="{% url 'services' %}" class="section-link">View Full Service Section</a>
+        </div>
+
+        <div class="feature-strip">
+            <article class="feature-card">
+                <div class="feature-icon">✓</div>
+                <h3>Verified Handling</h3>
+                <p>Customer cars move through assigned pickup and washing workflows rather than loose manual coordination.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon">⏱</div>
+                <h3>Faster Booking</h3>
+                <p>Address, branch, package, payment, and review flow connect through one simple customer journey.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon">₹</div>
+                <h3>Clear Pricing</h3>
+                <p>Each package shows the final payable amount and the payment page breaks out service amount, GST, and total.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon">↺</div>
+                <h3>Pickup & Return</h3>
+                <p>Customers avoid branch visits for regular washing because the worker handles both collection and handover.</p>
+            </article>
         </div>
     </section>
 
-    <section class="services-section" id="services">
-        <h2 class="section-title">Our Services</h2>
-        <p class="section-subtitle">From a quick rinse to a full ceramic treatment — we've got your ride covered.</p>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon-wrap">💧</div>
+    <section id="services">
+        <div class="section-head">
+            <div>
+                <h2 class="section-title">Service Packages</h2>
+                <p class="section-note">Final prices below already include 18% GST. Customers see the full amount again inside the payment gateway before paying.</p>
+            </div>
+            <a href="{% url 'login' %}" class="section-link">Login To Book</a>
+        </div>
+
+        <div class="service-grid">
+            <article class="service-panel">
+                <span class="service-chip">Essential Care</span>
                 <h3>Basic Wash</h3>
-                <p class="service-desc">Quick exterior wash with hand dry and tire shine.</p>
-                <ul>
+                <p>For quick exterior cleaning when you want a clean car without overcommitting time.</p>
+                <ul class="service-list">
                     <li>Exterior hand wash</li>
                     <li>Tire shine</li>
                     <li>Window cleaning</li>
-                    <li>Hand dry</li>
+                    <li>Hand dry finish</li>
                 </ul>
-                <div class="service-price">
-                    <span class="price"> ₹499</span>
-                    <span class="duration">20 min</span>
+                <div class="service-meta">
+                    <div>
+                        <strong>Rs. 400</strong>
+                        <span>30 min</span>
+                    </div>
+                    <span class="service-tax">GST included</span>
                 </div>
-                <a href="{% url 'login' %}" class="btn-book">Book Now</a>
-            </div>
-            <div class="service-card">
-                <div class="service-icon-wrap">🚗</div>
-                <h3>premium wash</h3>
-                <p class="service-desc">Deep interior vacuum, wipe down, and freshener.</p>
-                <ul>
-                    <li>Full vacuum</li>
+                <a href="{% url 'login' %}" class="service-link">Book Basic</a>
+            </article>
+
+            <article class="service-panel featured">
+                <span class="service-chip">Popular Choice</span>
+                <h3>Premium Wash</h3>
+                <p>A stronger package for customers who need both visual freshness and interior attention.</p>
+                <ul class="service-list">
+                    <li>Full vacuum cleaning</li>
                     <li>Dashboard wipe</li>
                     <li>Seat cleaning</li>
-                    <li>Air freshener</li>
+                    <li>Air freshener finish</li>
                 </ul>
-                <div class="service-price">
-                    <span class="price"> ₹999</span>
-                    <span class="duration">40 min</span>
+                <div class="service-meta">
+                    <div>
+                        <strong>Rs. 800</strong>
+                        <span>45 min</span>
+                    </div>
+                    <span class="service-tax">GST included</span>
                 </div>
-                <a href="{% url 'login' %}" class="btn-book">Book Now</a>
-            </div>
-            <div class="service-card">
-                <div class="service-icon-wrap">✨</div>
-                <h3>Dulex wash</h3>
-                <p class="service-desc">Complete interior & exterior detailing with wax finish.</p>
-                <ul>
-                    <li>Hand wash & wax</li>
+                <a href="{% url 'login' %}" class="service-link">Book Premium</a>
+            </article>
+
+            <article class="service-panel">
+                <span class="service-chip">Complete Care</span>
+                <h3>Deluxe Wash</h3>
+                <p>Detailing-focused service for customers who want a more complete finish inside and out.</p>
+                <ul class="service-list">
+                    <li>Hand wash and wax</li>
                     <li>Interior deep clean</li>
                     <li>Leather conditioning</li>
                     <li>Engine bay rinse</li>
+                    <li>Alignment checking</li>
                 </ul>
-                <div class="service-price">
-                    <span class="price"> ₹1499</span>
-                    <span class="duration">90 min</span>
+                <div class="service-meta">
+                    <div>
+                        <strong>Rs. 1400</strong>
+                        <span>90 min</span>
+                    </div>
+                    <span class="service-tax">GST included</span>
                 </div>
-                <a href="{% url 'login' %}" class="btn-book">Book Now</a>
-            </div>
+                <a href="{% url 'login' %}" class="service-link">Book Deluxe</a>
+            </article>
         </div>
     </section>
 
-    <section class="cta-section">
-        <div class="cta-box">
-            <h2>Ready to get started?</h2>
-            <p>Join thousands of happy car owners. Book your first wash today.</p>
-            <a href="{% url 'register' %}" class="btn-cta">Create Free Account</a>
+    <section class="location-board">
+        <div class="section-head">
+            <div>
+                <h2 class="section-title">Bengaluru Network</h2>
+                <p class="section-note">Each branch can collect reviews only from customers who completed service there, which keeps the ratings meaningful.</p>
+            </div>
+            <a href="{% url 'services' %}" class="section-link">See Branch Reviews</a>
         </div>
+
+        <div class="location-grid">
+            <article class="location-card">
+                <h3>MG Road Branch</h3>
+                <p>Church Street pickup coverage with central routing for busy city customers.</p>
+                <div class="location-meta">
+                    <span>Capacity 12</span>
+                    <span>Verified reviews</span>
+                </div>
+                <a href="{% url 'services' %}" class="location-link">Explore locations</a>
+            </article>
+            <article class="location-card">
+                <h3>Whitefield Branch</h3>
+                <p>Built for IT corridor customers who need predictable pickup and return timing.</p>
+                <div class="location-meta">
+                    <span>Capacity 14</span>
+                    <span>QR payments</span>
+                </div>
+                <a href="{% url 'services' %}" class="location-link">Explore locations</a>
+            </article>
+            <article class="location-card">
+                <h3>HSR Layout Branch</h3>
+                <p>Neighborhood-friendly service flow with rating visibility and branch-specific accountability.</p>
+                <div class="location-meta">
+                    <span>Capacity 11</span>
+                    <span>Doorstep return</span>
+                </div>
+                <a href="{% url 'services' %}" class="location-link">Explore locations</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <div>
+            <h2>Make The First Booking Feel Premium</h2>
+            <p>Create an account, save your address once, and let the rest of the flow handle branch selection, GST-visible payment, and post-service review collection.</p>
+        </div>
+        <a href="{% url 'register' %}" class="btn-cta">Start With Washify</a>
     </section>
 </div>
-{% endblock %}
-
-{% block footer %}
-<footer class="landing-footer">
-    <div class="footer-inner">
-        <a href="{% url 'landing' %}" class="footer-brand">
-            <span class="logo-droplet"></span>
-            Washify
-        </a>
-        <span class="footer-copy">© 2026 Washify. All rights reserved.</span>
-    </div>
-</footer>
 {% endblock %}

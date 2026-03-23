@@ -1,0 +1,81 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+title Car Wash Booking System - Use Case Diagram
+
+actor Customer
+actor Admin
+
+rectangle "Car Wash Booking System" {
+  usecase "View Landing Page" as UC_Landing
+  usecase "Register Account" as UC_Register
+  usecase "Login" as UC_Login
+  usecase "Logout" as UC_Logout
+
+  usecase "View Home Page" as UC_Home
+  usecase "View Services" as UC_Services
+  usecase "Book Car Wash" as UC_Book
+  usecase "Check Slot Availability" as UC_Slot
+  usecase "Select Washing Point" as UC_WashPoint
+  usecase "View My Bookings" as UC_MyBookings
+
+  usecase "Submit Enquiry" as UC_SubmitEnquiry
+  usecase "View My Enquiries" as UC_MyEnquiries
+
+  usecase "View Admin Dashboard" as UC_AdminDashboard
+  usecase "Filter Booking List" as UC_FilterBookings
+  usecase "Update Booking Status" as UC_UpdateBooking
+
+  usecase "View All Enquiries" as UC_AdminEnquiries
+  usecase "Filter Enquiries" as UC_FilterEnquiries
+  usecase "Respond to Enquiry" as UC_RespondEnquiry
+}
+
+Customer --> UC_Landing
+Customer --> UC_Register
+Customer --> UC_Login
+Customer --> UC_Logout
+Customer --> UC_Home
+Customer --> UC_Services
+Customer --> UC_Book
+Customer --> UC_MyBookings
+Customer --> UC_SubmitEnquiry
+Customer --> UC_MyEnquiries
+
+Admin --> UC_Login
+Admin --> UC_Logout
+Admin --> UC_AdminDashboard
+Admin --> UC_UpdateBooking
+Admin --> UC_AdminEnquiries
+Admin --> UC_RespondEnquiry
+
+UC_Book .> UC_Slot : <<include>>
+UC_Book .> UC_WashPoint : <<include>>
+UC_AdminDashboard .> UC_FilterBookings : <<include>>
+UC_AdminEnquiries .> UC_FilterEnquiries : <<include>>
+
+note right of UC_Slot
+Normal bookings are limited
+to 5 active bookings per
+date/time slot.
+end note
+
+note bottom of UC_Book
+If the selected service is Deluxe,
+the booking is marked as priority.
+end note
+
+note right of UC_AdminDashboard
+Admins can review booking statistics
+and monitor pending, completed,
+and priority bookings.
+end note
+
+note right of UC_RespondEnquiry
+Responding to an enquiry marks
+its status as resolved.
+end note
+
+@enduml

@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Location Reviews - Car Wash Management{% endblock %}
+
+{% block extra_css %}
+<style>
+    .reviews-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; }
+    .panel { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    .stars { color: #f59e0b; font-size: 1.05rem; letter-spacing: 2px; }
+    .review-card { border-top: 1px solid #eee; padding: 16px 0; }
+    .review-card:first-child { border-top: 0; padding-top: 0; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; margin-bottom: 6px; font-weight: 600; }
+    .form-control { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; }
+    .btn-submit { width: 100%; padding: 12px; border: none; border-radius: 8px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: 600; cursor: pointer; }
+    .muted { color: #6b7280; }
+    @media (max-width: 900px) { .reviews-layout { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header" style="margin-bottom: 24px;">
+    <h1>{{ washing_point.name }}</h1>
+    <p>{{ washing_point.address }}</p>
+</div>
+
+<div class="reviews-layout">
+    <div class="panel">
+        <h2 style="margin-bottom: 8px;">Customer Ratings</h2>
+        <p class="muted" style="margin-bottom: 18px;">
+            {% if washing_point.average_rating %}
+            Average rating: {{ washing_point.average_rating|floatformat:1 }} / 5
+            {% else %}
+            No ratings yet for this location.
+            {% endif %}
+        </p>
+
+        {% for review in reviews %}
+        <div class="review-card">
+            <div style="display:flex; justify-content:space-between; gap:12px; margin-bottom:6px;">
+                <strong>{{ review.user.username }}</strong>
+                <span class="muted">{{ review.updated_at|date:"d M Y" }}</span>
+            </div>
+            <div class="stars">{% for _ in ""|ljust:review.rating %}★{% endfor %}</div>
+            <p style="margin-top:8px;">{{ review.review }}</p>
+        </div>
+        {% empty %}
+        <p class="muted">No reviews have been added yet.</p>
+        {% endfor %}
+    </div>
+
+    <div class="panel">
+        <h2 style="margin-bottom: 8px;">Rate This Location</h2>
+        {% if has_used_location %}
+            {% if existing_review %}
+            <p class="muted" style="margin-bottom: 18px;">You have already submitted your review for this washing location.</p>
+            <div class="form-group">
+                <label>Star Rating</label>
+                <div class="form-control" style="background:#f8f9fa;">{{ existing_review.rating }} / 5</div>
+            </div>
+            <div class="form-group">
+                <label>Your Review</label>
+                <div class="form-control" style="background:#f8f9fa; min-height:110px;">{{ existing_review.review }}</div>
+            </div>
+            {% else %}
+            <p class="muted" style="margin-bottom: 18px;">You have completed a booking here, so you can rate this service location.</p>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="{{ form.rating.id_for_label }}">Star Rating</label>
+                    {{ form.rating }}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.review.id_for_label }}">Review</label>
+                    {{ form.review }}
+                </div>
+                <button type="submit" class="btn-submit">Submit Review</button>
+            </form>
+            {% endif %}
+        {% else %}
+        <p class="muted">You can add a rating and review only after completing a service at this location.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

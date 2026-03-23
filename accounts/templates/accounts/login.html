@@ -1,93 +1,303 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Login - Car Wash{% endblock %}
 
 {% block extra_css %}
 <style>
-    .login-container {
-        background: white;
-        border-radius: 10px;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        width: 400px;
-        max-width: 90%;
-        margin: 80px auto;
+    .container:has(.login-shell) {
+        max-width: 1380px;
+        margin-top: 18px;
+    }
+
+    .login-shell {
         overflow: hidden;
+        border-radius: 32px;
+        min-height: calc(100vh - 170px);
+        box-shadow: 0 32px 70px rgba(12, 19, 52, 0.28);
+        background: #0e1334;
     }
 
-    .login-header {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    .login-layout {
+        display: grid;
+        grid-template-columns: 1.15fr 0.95fr;
+        min-height: calc(100vh - 170px);
+    }
+
+    .login-showcase {
+        position: relative;
+        padding: 38px 44px;
         color: white;
-        padding: 30px;
-        text-align: center;
+        background:
+            linear-gradient(180deg, rgba(20, 30, 90, 0.78), rgba(24, 42, 128, 0.72)),
+            url('{% static "images/background.jpg" %}') center/cover no-repeat;
     }
 
-    .login-body {
-        padding: 30px;
+    .login-showcase::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 20% 20%, rgba(92, 130, 255, 0.20), transparent 28%),
+            radial-gradient(circle at 80% 70%, rgba(33, 211, 255, 0.16), transparent 24%);
+        pointer-events: none;
+    }
+
+    .showcase-copy {
+        position: relative;
+        z-index: 1;
+    }
+
+    .showcase-copy h1 {
+        font-size: clamp(3rem, 5vw, 4.8rem);
+        line-height: 0.98;
+        letter-spacing: -0.05em;
+        margin-bottom: 26px;
+        max-width: 9ch;
+    }
+
+    .showcase-copy .accent {
+        display: block;
+        background: linear-gradient(135deg, #6f74ff, #20d4ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .showcase-copy p {
+        max-width: 22ch;
+        font-size: 1rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.78);
+        margin-bottom: 34px;
+    }
+
+    .showcase-points {
+        display: grid;
+        gap: 18px;
+    }
+
+    .showcase-point {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: rgba(255, 255, 255, 0.92);
+        font-size: 0.98rem;
+    }
+
+    .showcase-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: rgba(106, 116, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        backdrop-filter: blur(8px);
+        font-size: 1rem;
+    }
+
+    .login-panel {
+        background: #0d1130;
+        color: white;
+        padding: 28px 44px 34px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .login-content {
+        max-width: 560px;
+        width: 100%;
+    }
+
+    .login-header h2 {
+        font-size: clamp(3rem, 4vw, 4.2rem);
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+        margin-bottom: 18px;
+        color: #fff8f0;
+    }
+
+    .login-header p {
+        color: rgba(205, 214, 237, 0.72);
+        font-size: 1rem;
+        line-height: 1.7;
+        max-width: 24ch;
+        margin-bottom: 40px;
+    }
+
+    #alert {
+        display: none;
+        padding: 12px 14px;
+        border-radius: 14px;
+        margin-bottom: 18px;
+        font-weight: 500;
+    }
+
+    .alert-success {
+        background: #dff5e5;
+        color: #125d2e;
+    }
+
+    .alert-error {
+        background: #f9dfe3;
+        color: #8d2335;
     }
 
     .form-group {
-        margin-bottom: 20px;
+        margin-bottom: 22px;
     }
 
     .form-group label {
         display: block;
-        margin-bottom: 8px;
-        font-weight: 500;
+        margin-bottom: 10px;
+        color: rgba(237, 241, 255, 0.88);
+        font-weight: 700;
+        font-size: 0.96rem;
     }
 
     .form-group input {
         width: 100%;
-        padding: 12px;
-        border: 1px solid #ddd;
-        border-radius: 5px;
+        padding: 17px 20px;
+        border-radius: 18px;
+        border: 1px solid rgba(123, 134, 197, 0.22);
+        background: rgba(255, 255, 255, 0.06);
+        color: white;
+        font-size: 1rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .form-group input::placeholder {
+        color: rgba(191, 200, 225, 0.46);
+    }
+
+    .form-group input:focus {
+        outline: none;
+        border-color: rgba(101, 116, 255, 0.7);
+        box-shadow: 0 0 0 4px rgba(96, 112, 255, 0.14);
+        transform: translateY(-1px);
     }
 
     .btn-login {
         width: 100%;
-        padding: 12px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
+        margin-top: 12px;
+        padding: 18px;
         border: none;
-        border-radius: 5px;
-        font-weight: 600;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #386fd0 0%, #6451e0 100%);
+        color: white;
+        font-size: 1.08rem;
+        font-weight: 800;
         cursor: pointer;
+        box-shadow: 0 22px 40px rgba(67, 93, 205, 0.28);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .alert {
-        display: none;
-        padding: 12px;
-        border-radius: 5px;
-        margin-bottom: 20px;
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 26px 44px rgba(67, 93, 205, 0.34);
     }
 
-    .alert-success { background: #d4edda; }
-    .alert-error { background: #f8d7da; }
+    .login-footer {
+        margin-top: 24px;
+        text-align: center;
+        color: rgba(186, 196, 224, 0.72);
+        line-height: 1.6;
+        font-size: 1rem;
+    }
+
+    .login-footer a {
+        color: #7ea6ff;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    @media (max-width: 980px) {
+        .login-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .login-panel {
+            padding-top: 18px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .login-shell {
+            padding: 0;
+            border-radius: 20px;
+        }
+
+        .login-showcase,
+        .login-panel {
+            padding: 24px 20px;
+        }
+
+        .login-header h2 {
+            font-size: 2.6rem;
+        }
+
+        .showcase-copy h1 {
+            font-size: 2.8rem;
+        }
+    }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="login-container">
-    <div class="login-header">
-        <h1>welcome to Washify</h1>
-        <p>Management System</p>
-    </div>
+<div class="login-shell">
+    <div class="login-layout">
+        <section class="login-showcase">
+            <div class="showcase-copy">
+                <h1>Your Car Deserves <span class="accent">the Best Care</span></h1>
+                <p>Log in to manage your bookings, track services, and keep your vehicle looking showroom-fresh.</p>
 
-    <div class="login-body">
-        <div id="alert" class="alert"></div>
-
-        <form id="loginForm">
-            <div class="form-group">
-                <label>Username</label>
-                <input type="text" id="username" required>
+                <div class="showcase-points">
+                    <div class="showcase-point">
+                        <span class="showcase-icon">↗</span>
+                        Book your car wash in seconds
+                    </div>
+                    <div class="showcase-point">
+                        <span class="showcase-icon">◎</span>
+                        Track your bookings in real-time
+                    </div>
+                    <div class="showcase-point">
+                        <span class="showcase-icon">✦</span>
+                        Premium detailing services
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div class="form-group">
-                <label>Password</label>
-                <input type="password" id="password" required>
+        <section class="login-panel">
+            <div class="login-content">
+                <div class="login-header">
+                    <h2>Welcome back</h2>
+                    <p>Sign in to manage your car wash bookings and continue where you left off.</p>
+                </div>
+
+                <div id="alert"></div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Enter your username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="btn-login" id="loginBtn">Login to Washify</button>
+                </form>
+
+                <div class="login-footer">
+                    New here?
+                    <a href="{% url 'register' %}">Create an account</a>
+                </div>
             </div>
-
-            <button type="submit" class="btn-login" id="loginBtn">Login</button>
-        </form>
+        </section>
     </div>
 </div>
 {% endblock %}
@@ -97,6 +307,8 @@
 $(document).ready(function () {
     $('#loginForm').submit(function (e) {
         e.preventDefault();
+
+        $('#alert').removeClass('alert-success alert-error').hide();
 
         $.ajax({
             url: '',

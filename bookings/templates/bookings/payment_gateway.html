@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment Gateway - Car Wash Management{% endblock %}
+
+{% block extra_css %}
+<style>
+    .payment-layout {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+        align-items: start;
+    }
+
+    .payment-card,
+    .qr-card {
+        background: white;
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    .payment-card h1,
+    .qr-card h2 {
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .payment-summary {
+        margin-top: 24px;
+        border-top: 1px solid #eee;
+        padding-top: 18px;
+    }
+
+    .payment-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+        color: #4b5563;
+    }
+
+    .payment-row.total {
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 1px solid #eee;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .booking-meta {
+        display: grid;
+        gap: 14px;
+        margin-top: 22px;
+    }
+
+    .meta-item {
+        background: #f8f9fa;
+        padding: 14px;
+        border-radius: 8px;
+    }
+
+    .meta-item strong {
+        display: block;
+        color: #6b7280;
+        margin-bottom: 6px;
+        font-size: 0.82rem;
+    }
+
+    .qr-frame {
+        padding: 14px;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        display: flex;
+        justify-content: center;
+        background: #fafafa;
+        margin: 18px 0;
+    }
+
+    .qr-frame img {
+        width: 240px;
+        height: 240px;
+        display: block;
+    }
+
+    .upi-code {
+        font-size: 0.82rem;
+        color: #6b7280;
+        background: #f8f9fa;
+        padding: 12px;
+        border-radius: 8px;
+        word-break: break-all;
+    }
+
+    .btn-pay {
+        width: 100%;
+        border: none;
+        border-radius: 8px;
+        padding: 14px;
+        background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+        color: white;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+        .payment-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="payment-layout">
+    <div class="payment-card">
+        <h1>Payment Details</h1>
+        <p>Review the amount before making payment for booking #{{ booking.id }}.</p>
+
+        <div class="booking-meta">
+            <div class="meta-item">
+                <strong>Service</strong>
+                {{ booking.service.get_name_display }}
+            </div>
+            <div class="meta-item">
+                <strong>Customer</strong>
+                {{ booking.user.username }}
+            </div>
+            <div class="meta-item">
+                <strong>Pickup Address</strong>
+                {{ booking.pickup_address }}
+            </div>
+        </div>
+
+        <div class="payment-summary">
+            <div class="payment-row">
+                <span>Service amount</span>
+                <span>Rs. {{ booking.taxable_amount }}</span>
+            </div>
+            <div class="payment-row">
+                <span>GST (18%)</span>
+                <span>Rs. {{ booking.gst_amount }}</span>
+            </div>
+            <div class="payment-row total">
+                <span>Total payable</span>
+                <span>Rs. {{ booking.total_amount }}</span>
+            </div>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn-pay">Submit Payment</button>
+        </form>
+    </div>
+
+    <div class="qr-card">
+        <h2>Scan QR to Pay</h2>
+        <p>This QR code is generated for this booking and payment reference.</p>
+
+        <div class="qr-frame">
+            <img src="{{ qr_code_url }}" alt="Payment QR code for booking {{ booking.id }}">
+        </div>
+
+        <div class="meta-item">
+            <strong>Payment Reference</strong>
+            {{ booking.payment_reference }}
+        </div>
+
+        <div class="meta-item">
+            <strong>Payable Amount</strong>
+            Rs. {{ booking.total_amount }}
+        </div>
+
+        <div class="upi-code">{{ upi_payload }}</div>
+    </div>
+</div>
+{% endblock %}
